@@ -4,62 +4,74 @@
 <script src="https://cdn.jsdelivr.net/npm/ethers@6.13.4/dist/ethers.umd.min.js"></script>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:Arial}
-body{background:#000;color:#fff;max-width:480px;margin:auto;padding:14px}
+body{background:radial-gradient(600px 300px at 50% -50px,rgba(245,197,66,.18),transparent),#000;color:#fff;max-width:480px;margin:auto;padding:12px}
 .top{display:flex;align-items:center;gap:10px}
-.top img{width:52px;height:52px;border-radius:50%;object-fit:contain;background:#111}
-.top h1{font-size:21px;letter-spacing:1px;white-space:nowrap}.top small{color:#f5c542;letter-spacing:4px}
+.top img{width:52px;height:52px;border-radius:50%;object-fit:cover;border:2px solid #f5c542;box-shadow:0 0 20px rgba(245,197,66,.55)}
+.top h1{font-size:21px;letter-spacing:1px;white-space:nowrap;color:#f5c542}
+.top small{color:#d8c690;letter-spacing:4px}
 .ikon{margin-left:auto;font-size:20px;display:flex;gap:14px}
-.box{border:1px solid #333;border-radius:18px;padding:14px;margin-top:14px;background:#0a0a0a}
+.card{background:linear-gradient(180deg,#1c1808,#0a0a0a);border:1px solid #a07d1e;border-radius:18px;padding:14px;margin-top:12px;box-shadow:0 0 22px rgba(212,175,55,.2)}
+.sellCard{border-color:#00c853}
+h3{color:#f5c542;margin-bottom:8px}
 .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-button{border:1px solid #444;background:#161616;color:#fff;border-radius:20px;padding:7px 14px;font-weight:bold;cursor:pointer}
-button:disabled{opacity:.5}.aktif{background:#f5c542;color:#000;border-color:#f5c542}
-.harga{font-size:26px;font-weight:bold;margin:8px 0;white-space:nowrap}
-.merah{color:#ff3b30}.hijau{color:#00e676}
+button{border:1px solid #8a6d1f;background:#1a1a1a;color:#fff;border-radius:14px;padding:9px 14px;font-weight:bold;cursor:pointer}
+button:disabled{opacity:.5}
+.aktif{background:linear-gradient(90deg,#b8860b,#ffd700,#b8860b);color:#000;border:0}
+.harga{font-size:25px;font-weight:bold;margin:8px 0;white-space:nowrap;color:#ffd700}
+.merah{color:#ff8a80}.hijau{color:#7ee787}
 canvas{width:100%;height:220px}
 .stat{display:flex;justify-content:space-between;text-align:center;margin-top:10px}
-.stat small{color:#999}.stat b{display:block;margin-top:4px}
-input{width:100%;background:#161616;border:1px solid #333;border-radius:12px;color:#fff;padding:14px;font-size:18px;margin:8px 0}
-.persen{display:flex;gap:8px}.persen button{flex:1;border-radius:10px}
-.buysell{display:flex;gap:12px;margin-top:16px}
-.buysell button{flex:1;padding:20px;font-size:24px;border-radius:16px;border:0;color:#fff}
-#buy{background:#00c853}#sell{background:#e53935}
-.small{font-size:13px;color:#ccc;margin:4px 0}
+.stat small{color:#d8c690}.stat b{display:block;margin-top:4px;color:#ffd700}
+input{width:100%;background:#000;border:1px solid #a07d1e;border-radius:14px;color:#fff;padding:14px;font-size:18px;margin:8px 0}
+.persen{display:flex;gap:8px}.persen button{flex:1}
+.bigBtn{width:100%;padding:17px;font-size:21px;border-radius:16px;border:0;margin-top:12px}
+#buy{background:linear-gradient(90deg,#b8860b,#ffd700,#b8860b);color:#000}
+#sell{background:linear-gradient(90deg,#00c853,#00e676);color:#000}
+.small{font-size:13px;color:#e8ddba;margin:4px 0;line-height:1.45}
+.hero{width:100%;max-height:230px;object-fit:cover;display:block;margin-top:14px;border-radius:18px;border:1px solid #a07d1e}
+.foot{text-align:center;color:#d8c690;font-size:12px;margin:10px 0}
 </style></head><body>
+
 <div class="top"><img src="https://jalero168.github.io/BOT4X/logo.png">
 <div><h1>BOTAX TOKEN</h1><small>BOT4X</small></div>
 <div class="ikon"><span>☰</span><span>🔔</span><span>👤</span></div></div>
 
-<div class="box"><b>Chart Live Crypto</b>
-<div class="row" style="margin-top:10px">
+<div class="card"><h3>📈 Chart Live Crypto</h3>
+<div class="row">
 <button>BTC</button><button>POLYGON</button><button class="aktif">BOT4X</button>
 <button>1m</button><button>15m</button><button>30m</button><button>1h</button></div>
-<p style="margin-top:14px">BOT4X / Rupiah</p>
-<div class="harga"><span id="hargaBot">Rp0,103484</span> <span id="persenHarga" class="merah" style="font-size:14px">-0,45%</span></div>
+<p class="small" style="margin-top:12px">BOT4X / Rupiah</p>
+<div class="harga"><span id="hargaBot">Rp0,103484</span>
+<span id="persenHarga" class="merah" style="font-size:14px">-0,45%</span></div>
 <canvas id="c" width="440" height="220"></canvas>
 <div class="stat"><div><small>Stok Dijual</small><b id="stock">...</b></div>
 <div><small>1 POL</small><b>10.000 BOT4X</b></div>
 <div><small>Supply</small><b>807,41jt</b></div></div></div>
 
-<div class="box"><div class="row"><b>Saldo Anda</b>
+<div class="card"><div class="row"><h3 style="margin:0">👛 Wallet</h3>
 <button id="connectBtn" class="aktif" style="margin-left:auto" onclick="connect()">Connect Wallet</button></div>
-<div class="harga" style="font-size:22px"><span id="saldoBot">0</span> BOT4X</div>
-<p class="small">Saldo POL: <b id="saldoPol">0</b></p>
+<p class="small" style="margin-top:10px">Saldo Anda</p>
+<div class="harga"><span id="saldoBot">0</span> BOT4X</div>
+<p class="small">Saldo POL: <b id="saldoPol">0</b></p></div>
 
-<label>Jumlah POL buat BUY</label>
-<input id="amount" type="number" step="0.01" placeholder="0.01" oninput="estimate()">
+<div class="card"><h3>🛒 Buy BOT4X</h3>
+<p class="small">1 POL = 10.000 BOT4X</p>
+<input id="amount" type="number" step="0.01" placeholder="Jumlah POL, contoh 0.01" oninput="estimate()">
 <p class="small" id="estimate"></p>
 <div class="persen">
 <button onclick="isiPersen(25)">25%</button><button onclick="isiPersen(50)">50%</button>
 <button onclick="isiPersen(75)">75%</button><button onclick="isiPersen(100)">100%</button></div>
+<button id="buy" class="bigBtn" onclick="buy()">BUY BOT4X</button></div>
 
-<label style="display:block;margin-top:14px">Jumlah BOT4X buat SELL</label>
-<input id="sellAmount" type="number" placeholder="10000" oninput="hitungJual()">
+<div class="card sellCard"><h3 style="color:#00e676">💰 Sell BOT4X → POL</h3>
+<p class="small">10.000 BOT4X = 0,77 POL (fee 23%)</p>
+<input id="sellAmount" type="number" placeholder="Jumlah BOT4X, contoh 10000" oninput="hitungJual()">
 <p class="small" id="sellHasil"></p>
-
-<div class="buysell">
-<button id="buy" onclick="buy()">BUY</button>
-<button id="sell" onclick="jual()">SELL</button></div>
+<button id="sell" class="bigBtn" onclick="jual()">SELL BOT4X</button>
 <p class="small" id="status"></p></div>
+
+<img class="hero" src="https://jalero168.github.io/BOT4X/4b16937e-9590-4129-98e8-be17ec0c0359.png">
+<p class="foot">BOT4X • crypto token by polygon chain • Dev-JLR</p>
 
 <script>
 const TOKEN="0xaF9E708379327fEaA065F62453913e14413b185F",
@@ -71,15 +83,13 @@ const abi=["function balanceOf(address) view returns(uint256)",
 const $=i=>document.getElementById(i),fmt=n=>Number(n).toLocaleString("id-ID");
 let signer,account,saldoPolKu=0;
 
-// chart candlestick
 let x=$("c").getContext("2d"),p=110;
 for(let i=0;i<28;i++){let o=p,c=p+(Math.random()-.52)*36,
 h=Math.max(o,c)+Math.random()*14,l=Math.min(o,c)-Math.random()*14;
-x.strokeStyle=x.fillStyle=c>o?"#00e676":"#ff3b30";
+x.strokeStyle=x.fillStyle=c>o?"#00e676":"#ff5252";
 x.beginPath();x.moveTo(i*16+8,220-h);x.lineTo(i*16+8,220-l);x.stroke();
 x.fillRect(i*16+2,220-Math.max(o,c),12,Math.max(4,Math.abs(c-o)));p=c}
 
-// harga live + stok
 async function load(){try{
 const[a,b]=await Promise.all([
 fetch("https://api.binance.com/api/v3/ticker/24hr?symbol=POLUSDT"),
@@ -94,9 +104,9 @@ $("stock").textContent=fmt(ethers.formatEther(s))}catch(e){$("stock").textConten
 load();setInterval(load,30000);
 
 function estimate(){const a=parseFloat($("amount").value||0);
-$("estimate").textContent=a>0?"Terima ± "+fmt(a*RATE)+" BOT4X":""}
+$("estimate").textContent=a>0?"Perkiraan terima "+fmt(a*RATE)+" BOT4X":""}
 function hitungJual(){const a=parseFloat($("sellAmount").value||0);
-$("sellHasil").textContent=a>0?"Terima ± "+(a/RATE*.77).toFixed(4)+" POL (fee 23%)":""}
+$("sellHasil").innerHTML=a>0?"<b>Kamu terima: "+(a/RATE*.77).toFixed(4)+" POL</b>":""}
 function isiPersen(persen){if(!saldoPolKu)return alert("Connect wallet dulu bos");
 $("amount").value=(saldoPolKu*persen/100).toFixed(4);estimate()}
 
