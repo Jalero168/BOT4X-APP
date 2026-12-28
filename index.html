@@ -41,110 +41,90 @@ input{width:100%;background:#000;border:1px solid #a07d1e;border-radius:12px;col
 .hero{width:100%;height:48px;object-fit:cover;background:#000;border-radius:14px;border:1px solid #a07d1e;flex:none}
 .footer{text-align:center;font-size:11px;color:#ff8a80;font-weight:bold;flex:none;line-height:1.35}
 </style></head><body>
-
-<div class="top"><img src="https://jalero168.github.io/BOT4X-APP/logo.png">
+<div class="top"><img src="logo.png">
 <div><h1>BOT4X TOKEN</h1><small>BOT4X</small></div>
 <select id="langSelect" onchange="setLang(this.value)">
-<option value="en">🌐 English</option>
-<option value="id">🌐 Indonesia</option>
-<option value="zh">🌐 中文</option>
-<option value="ms">🌐 Melayu</option>
-<option value="vi">🌐 Tiếng Việt</option>
-</select></div>
-
+<option value="en">🌐 English</option><option value="id">🌐 Indonesia</option>
+<option value="zh">🌐 中文</option><option value="ms">🌐 Melayu</option>
+<option value="vi">🌐 Tiếng Việt</option></select></div>
 <div class="card chartCard">
 <div class="row"><h3 data-k="chart">📈 Live Chart</h3>
-<button class="chartBtn" style="margin-left:auto" onclick="gantiChart('BINANCE:BTCUSDT',this)">BTC</button>
-<button class="chartBtn" onclick="gantiChart('BINANCE:POLUSDT',this)">POLYGON</button>
+<button class="chartBtn" style="margin-left:auto" onclick="gantiChart('BINANCE:POLUSDT',this)">POL/USDT</button>
 <button class="chartBtn aktif" onclick="gantiChart('BOT4X',this)">BOT4X</button></div>
 <div class="row" style="margin-top:6px">
 <button class="tfBtn" onclick="gantiTf('1m',this)">1m</button>
 <button class="tfBtn aktif" onclick="gantiTf('15m',this)">15m</button>
 <button class="tfBtn" onclick="gantiTf('30m',this)">30m</button>
 <button class="tfBtn" onclick="gantiTf('1h',this)">1h</button>
-<span class="small" style="margin-left:auto">BOT4X / Rupiah</span></div>
-<div class="harga"><span id="hargaBot">Rp0.103484</span>
-<span id="persenHarga" class="merah" style="font-size:13px">-0.45%</span></div>
+<span class="small" id="pairLabel" style="margin-left:auto">BOT4X / Rupiah</span></div>
+<div class="harga"><span id="hargaBot">Rp0</span>
+<span id="persenHarga" class="merah" style="font-size:13px"></span></div>
 <div id="chart" style="display:none"></div><div id="chartBot4x"></div>
 <div class="stat"><div><small data-k="stock">Available Stock</small><b id="stock">...</b></div>
 <div><small>1 POL</small><b>10,000 BOT4X</b></div>
 <div><small>Supply</small><b>807.41M</b></div></div></div>
-
 <div class="card wallet"><span>👛</span>
 <div class="small"><span data-k="balance">Your Balance</span> <b><span id="saldoBot">0</span> BOT4X</b><br>
 POL: <b id="saldoPol">0</b></div>
 <button id="connectBtn" class="aktif" style="margin-left:auto;padding:10px 14px" onclick="connect()">Connect Wallet</button></div>
-
 <div class="duo">
-<div class="card"><h3>🛒 Buy BOT4X</h3>
-<p class="small">1 POL = 10,000</p>
+<div class="card"><h3>🛒 Buy BOT4X</h3><p class="small">1 POL = 10,000</p>
 <input id="amount" type="number" step="0.01" oninput="estimate()">
-<div class="persen">
-<button onclick="isiPersen(25)">25%</button><button onclick="isiPersen(50)">50%</button>
+<div class="persen"><button onclick="isiPersen(25)">25%</button><button onclick="isiPersen(50)">50%</button>
 <button onclick="isiPersen(75)">75%</button><button onclick="isiPersen(100)">100%</button></div>
 <p class="small" id="estimate" style="min-height:16px"></p>
 <button id="buy" class="bigBtn" onclick="buy()">BUY</button></div>
-
-<div class="card sellCard"><h3 style="color:#00e676">💰 Sell → POL</h3>
-<p class="small">10,000 = 0.77 POL</p>
+<div class="card sellCard"><h3 style="color:#00e676">💰 Sell → POL</h3><p class="small">10,000 = 0.77 POL</p>
 <input id="sellAmount" type="number" oninput="hitungJual()">
-<div class="persen">
-<button onclick="isiPersenJual(25)">25%</button><button onclick="isiPersenJual(50)">50%</button>
+<div class="persen"><button onclick="isiPersenJual(25)">25%</button><button onclick="isiPersenJual(50)">50%</button>
 <button onclick="isiPersenJual(75)">75%</button><button onclick="isiPersenJual(100)">100%</button></div>
 <p class="small" id="sellHasil" style="min-height:16px"></p>
-<button id="sell" class="bigBtn" onclick="jual()">SELL</button></div>
-</div>
-
+<button id="sell" class="bigBtn" onclick="jual()">SELL</button></div></div>
 <p class="small" id="status" style="text-align:center;min-height:16px"></p>
 <img class="hero" src="banner.png">
 <p class="footer" data-k="warning">⚠️ WARNING! This application is only for the BOT4X community.</p>
-
 <script>
 const LANG={
 en:{chart:"📈 Live Chart",stock:"Available Stock",balance:"Your Balance",warning:"⚠️ WARNING! This application is only for the BOT4X community.",amountPol:"POL amount, e.g. 0.01",amountBot:"BOT4X amount, e.g. 10000",receive:"You receive ± ",connectFirst:"Connect wallet first",connecting:"Connecting...",notReady:"Connect system not ready, wait 3 seconds",failConnect:"Failed to connect: ",fillPol:"Enter POL amount first, e.g. 0.01",fillBot:"Enter BOT4X amount first",confirm:"Confirm in wallet...",sent:"Sent, waiting...",buyOk:"✅ Success! BOT4X received in wallet.",sellOk:"✅ Success! POL received in wallet.",failed:"Failed: ",insufficient:"Insufficient BOT4X balance.",approve:"1/2 approve token...",sellStep:"2/2 confirm sale...",refresh:"refresh"},
 id:{chart:"📈 Chart Live",stock:"Stok Dijual",balance:"Saldo Anda",warning:"⚠️ PERINGATAN! Aplikasi ini hanya untuk komunitas BOT4X.",amountPol:"Jumlah POL, contoh 0.01",amountBot:"Jumlah BOT4X, contoh 10000",receive:"Kamu terima ± ",connectFirst:"Connect wallet dulu",connecting:"Menghubungkan...",notReady:"Sistem connect belum siap, tunggu 3 detik",failConnect:"Gagal connect: ",fillPol:"Isi jumlah POL dulu, contoh 0.01",fillBot:"Isi jumlah BOT4X dulu",confirm:"Konfirmasi di wallet...",sent:"Terkirim, menunggu...",buyOk:"✅ Berhasil! BOT4X masuk wallet.",sellOk:"✅ Berhasil! POL masuk wallet.",failed:"Gagal: ",insufficient:"Saldo BOT4X tidak cukup.",approve:"1/2 setujui token...",sellStep:"2/2 konfirmasi penjualan...",refresh:"refresh"},
 zh:{chart:"📈 实时图表",stock:"可售库存",balance:"您的余额",warning:"⚠️ 警告！此应用程序仅供 BOT4X 社区使用。",amountPol:"POL 数量，例如 0.01",amountBot:"BOT4X 数量，例如 10000",receive:"您将收到 ± ",connectFirst:"先连接钱包",connecting:"连接中...",notReady:"连接系统未就绪，等待3秒",failConnect:"连接失败：",fillPol:"先输入 POL 数量，例如 0.01",fillBot:"先输入 BOT4X 数量",confirm:"在钱包确认...",sent:"已发送，等待中...",buyOk:"✅ 成功！BOT4X 已到钱包。",sellOk:"✅ 成功！POL 已到钱包。",failed:"失败：",insufficient:"BOT4X 余额不足。",approve:"1/2 批准代币...",sellStep:"2/2 确认出售...",refresh:"刷新"},
 ms:{chart:"📈 Carta Langsung",stock:"Stok Dijual",balance:"Baki Anda",warning:"⚠️ AMARAN! Aplikasi ini hanya untuk komuniti BOT4X.",amountPol:"Jumlah POL, contoh 0.01",amountBot:"Jumlah BOT4X, contoh 10000",receive:"Anda terima ± ",connectFirst:"Sambung wallet dahulu",connecting:"Menyambung...",notReady:"Sistem connect belum siap, tunggu 3 saat",failConnect:"Gagal sambung: ",fillPol:"Isi jumlah POL dahulu, contoh 0.01",fillBot:"Isi jumlah BOT4X dahulu",confirm:"Sahkan di wallet...",sent:"Dihantar, menunggu...",buyOk:"✅ Berjaya! BOT4X masuk wallet.",sellOk:"✅ Berjaya! POL masuk wallet.",failed:"Gagal: ",insufficient:"Baki BOT4X tidak cukup.",approve:"1/2 luluskan token...",sellStep:"2/2 sahkan jualan...",refresh:"refresh"},
-vi:{chart:"📈 Biểu đồ trực tiếp",stock:"Số lượng đang bán",balance:"Số dư của bạn",warning:"⚠️ CẢNH BÁO! Ứng dụng này chỉ dành cho cộng đồng BOT4X.",amountPol:"Số POL, ví dụ 0.01",amountBot:"Số BOT4X, ví dụ 10000",receive:"Bạn nhận ± ",connectFirst:"Kết nối ví trước",connecting:"Đang kết nối...",notReady:"Hệ thống kết nối chưa sẵn sàng, đợi 3 giây",failConnect:"Kết nối thất bại: ",fillPol:"Nhập số POL trước, ví dụ 0.01",fillBot:"Nhập số BOT4X trước",confirm:"Xác nhận trong ví...",sent:"Đã gửi, đang chờ...",buyOk:"✅ Thành công! BOT4X đã vào ví.",sellOk:"✅ Thành công! POL đã vào ví.",failed:"Thất bại: ",insufficient:"Số dư BOT4X không đủ.",approve:"1/2 phê duyệt token...",sellStep:"2/2 xác nhận bán...",refresh:"làm mới"}
-};
+vi:{chart:"📈 Biểu đồ trực tiếp",stock:"Số lượng đang bán",balance:"Số dư của bạn",warning:"⚠️ CẢNH BÁO! Ứng dụng này chỉ dành cho cộng đồng BOT4X.",amountPol:"Số POL, ví dụ 0.01",amountBot:"Số BOT4X, ví dụ 10000",receive:"Bạn nhận ± ",connectFirst:"Kết nối ví trước",connecting:"Đang kết nối...",notReady:"Hệ thống kết nối chưa sẵn sàng, đợi 3 giây",failConnect:"Kết nối thất bại: ",fillPol:"Nhập số POL trước, ví dụ 0.01",fillBot:"Nhập số BOT4X trước",confirm:"Xác nhận trong ví...",sent:"Đã gửi, đang chờ...",buyOk:"✅ Thành công! BOT4X đã vào ví.",sellOk:"✅ Thành công! POL đã vào ví.",failed:"Thất bại: ",insufficient:"Số dư BOT4X không đủ.",approve:"1/2 phê duyệt token...",sellStep:"2/2 xác nhận bán...",refresh:"làm mới"}};
 let curLang=localStorage.getItem("bot4x_app_lang")||"en";
 const $=i=>document.getElementById(i);
 function t(k){return LANG[curLang][k]||LANG.en[k]}
-function setLang(l){curLang=l;localStorage.setItem("bot4x_app_lang",l);
-document.documentElement.lang=l;
+function setLang(l){curLang=l;localStorage.setItem("bot4x_app_lang",l);document.documentElement.lang=l;
 document.querySelectorAll("[data-k]").forEach(e=>e.textContent=t(e.dataset.k));
-$("amount").placeholder=t("amountPol");$("sellAmount").placeholder=t("amountBot");
-estimate();hitungJual()}
-
-const TOKEN="0xaF9E708379327fEaA065F62453913e14413b185F",
-SALE="0x0ba37097804CE3dbB479b8f946211d9B3250cFE8",
+$("amount").placeholder=t("amountPol");$("sellAmount").placeholder=t("amountBot");estimate();hitungJual()}
+const TOKEN="0xaF9E708379327fEaA065F62453913e14413b185F",SALE="0x0ba37097804CE3dbB479b8f946211d9B3250cFE8",
 SWAP="0x89FDBdaB11864C966fDEb80AF5B493Aa55EeE919",RATE=10000;
-const abi=["function balanceOf(address) view returns(uint256)",
-"function approve(address,uint256) returns(bool)",
-"function allowance(address,address) view returns(uint256)"];
+const abi=["function balanceOf(address) view returns(uint256)","function approve(address,uint256) returns(bool)","function allowance(address,address) view returns(uint256)"];
 const fmt=n=>Number(n).toLocaleString("en-US");
 let signer,account,saldoPolKu=0,saldoBotKu=0,rawProvider;
-
-let botChart,botSeries,botVolume,botTimer,botAktif=true,botTf="15m";
+let botChart,botSeries,botVolume,botTimer,polTimer,botAktif=true,botTf="15m";
 function gantiChart(s,b){document.querySelectorAll(".chartBtn").forEach(x=>x.classList.remove("aktif"));
 if(b)b.classList.add("aktif");botAktif=s==="BOT4X";
-$("chart").style.display=botAktif?"none":"block";
-$("chartBot4x").style.display=botAktif?"block":"none";
-clearInterval(botTimer);if(botAktif)return mulaiChartBot4x();
+$("chart").style.display=botAktif?"none":"block";$("chartBot4x").style.display=botAktif?"block":"none";
+$("pairLabel").textContent=botAktif?"BOT4X / Rupiah":"POL / USDT";
+clearInterval(botTimer);clearInterval(polTimer);if(botAktif)return mulaiChartBot4x();
 $("chart").innerHTML="";
 new TradingView.widget({container_id:"chart",symbol:s,interval:"15",theme:"dark",style:"1",
-locale:curLang==="zh"?"zh_CN":curLang,autosize:true,allow_symbol_change:false,hide_top_toolbar:true,hide_legend:true,hide_side_toolbar:true})}
+locale:curLang==="zh"?"zh_CN":curLang,autosize:true,allow_symbol_change:false,hide_top_toolbar:true,hide_legend:true,hide_side_toolbar:true});
+hargaPol();polTimer=setInterval(hargaPol,5000)}
+async function hargaPol(){if(botAktif)return;try{
+const d=await(await fetch("https://api.binance.com/api/v3/ticker/24hr?symbol=POLUSDT")).json();
+const pc=+d.priceChangePercent;$("hargaBot").textContent="$"+(+d.lastPrice).toFixed(4);
+$("persenHarga").textContent=(pc>=0?"+":"")+pc.toFixed(2)+"%";
+$("persenHarga").className=pc>=0?"hijau":"merah"}catch(e){}}
 function gantiTf(x,b){botTf=x;document.querySelectorAll(".tfBtn").forEach(y=>y.classList.remove("aktif"));
 b.classList.add("aktif");if(botAktif){clearInterval(botTimer);mulaiChartBot4x()}}
 async function mulaiChartBot4x(){const el=$("chartBot4x");
 if(!botChart){botChart=LightweightCharts.createChart(el,{
-layout:{background:{color:"#0d0d0d"},textColor:"#e8ddba"},
+layout:{background:{color:"#0d0d0d"},textColor:"#e8ddba",attributionLogo:false},
 grid:{vertLines:{color:"#2a2a2a"},horzLines:{color:"#2a2a2a"}},
 timeScale:{timeVisible:true},rightPriceScale:{scaleMargins:{top:.08,bottom:.18}},width:el.clientWidth,height:el.clientHeight});
-botSeries=botChart.addCandlestickSeries({upColor:"#00e676",downColor:"#ff5252",
-wickUpColor:"#00e676",wickDownColor:"#ff5252",borderVisible:false,
-priceFormat:{type:"price",precision:6,minMove:1e-6}});
-botVolume=botChart.addHistogramSeries({priceFormat:{type:"volume"},priceScaleId:""});
+botSeries=botChart.addCandlestickSeries({upColor:"#00e676",downColor:"#ff5252",wickUpColor:"#00e676",wickDownColor:"#ff5252",borderVisible:false,lastValueVisible:false,priceLineVisible:false,priceFormat:{type:"price",precision:6,minMove:1e-6}});
+botVolume=botChart.addHistogramSeries({priceFormat:{type:"volume"},priceScaleId:"",lastValueVisible:false,priceLineVisible:false});
 botChart.priceScale("").applyOptions({scaleMargins:{top:.82,bottom:0}});
 new ResizeObserver(()=>botChart.applyOptions({width:el.clientWidth,height:el.clientHeight})).observe(el)}
 try{const[a,b,c]=await Promise.all([
@@ -153,92 +133,64 @@ fetch("https://api.binance.com/api/v3/ticker/price?symbol=USDTIDR"),
 fetch("https://api.binance.com/api/v3/ticker/24hr?symbol=POLUSDT")]);
 const k=await a.json(),sk=parseFloat((await b.json()).price)/RATE,d=await c.json();
 botSeries.setData(k.map(x=>({time:x[0]/1000|0,open:x[1]*sk,high:x[2]*sk,low:x[3]*sk,close:x[4]*sk})));
-botVolume.setData(k.map(x=>({time:x[0]/1000|0,value:+x[5],
-color:x[4]>=x[1]?"rgba(0,230,118,.45)":"rgba(255,82,82,.45)"})));
-botChart.timeScale().fitContent();
-const pc=+d.priceChangePercent;
-const tampil=h=>{$("hargaBot").textContent="Rp"+h.toFixed(6);
-$("persenHarga").textContent=(pc>=0?"+":"")+pc.toFixed(2)+"%";
-$("persenHarga").className=pc>=0?"hijau":"merah"};
-tampil(d.lastPrice*sk);
-const x=k[k.length-1];
+botVolume.setData(k.map(x=>({time:x[0]/1000|0,value:+x[5],color:x[4]>=x[1]?"rgba(0,230,118,.45)":"rgba(255,82,82,.45)"})));
+botChart.timeScale().fitContent();const pc=+d.priceChangePercent;
+const tampil=h=>{if(!botAktif)return;$("hargaBot").textContent="Rp"+h.toFixed(6);
+$("persenHarga").textContent=(pc>=0?"+":"")+pc.toFixed(2)+"%";$("persenHarga").className=pc>=0?"hijau":"merah"};
+tampil(d.lastPrice*sk);const x=k[k.length-1];
 let cd={time:x[0]/1000|0,open:x[1]*sk,high:x[2]*sk,low:x[3]*sk,close:x[4]*sk};
 botTimer=setInterval(async()=>{if(!botAktif)return;try{
 const r=await fetch("https://api.binance.com/api/v3/ticker/price?symbol=POLUSDT");
-const h=(await r.json()).price*sk;cd.close=h;
-cd.high=Math.max(cd.high,h);cd.low=Math.min(cd.low,h);
-botSeries.update(cd);tampil(h)}catch(e){}},5000);
-}catch(e){}}
-
+const h=(await r.json()).price*sk;cd.close=h;cd.high=Math.max(cd.high,h);cd.low=Math.min(cd.low,h);
+botSeries.update(cd);tampil(h)}catch(e){}},5000)}catch(e){}}
 async function load(){try{const pr=new ethers.JsonRpcProvider("https://polygon.drpc.org");
 const s=await new ethers.Contract(TOKEN,abi,pr).balanceOf(SALE);
 $("stock").textContent=fmt(ethers.formatEther(s))}catch(e){$("stock").textContent=t("refresh")}}
 load();setInterval(load,30000);
-
 function estimate(){const a=parseFloat($("amount").value||0);
 $("estimate").textContent=a>0?t("receive")+fmt(a*RATE)+" BOT4X":""}
 function hitungJual(){const a=parseFloat($("sellAmount").value||0);
 $("sellHasil").innerHTML=a>0?"<b>"+t("receive")+(a/RATE*.77).toFixed(4)+" POL</b> (fee 23%)":""}
-function isiPersen(persen){if(!saldoPolKu)return alert(t("connectFirst"));
-$("amount").value=(saldoPolKu*persen/100).toFixed(4);estimate()}
-function isiPersenJual(persen){if(!saldoBotKu)return alert(t("connectFirst"));
-$("sellAmount").value=Math.floor(saldoBotKu*persen/100);hitungJual()}
-
+function isiPersen(p){if(!saldoPolKu)return alert(t("connectFirst"));
+$("amount").value=(saldoPolKu*p/100).toFixed(4);estimate()}
+function isiPersenJual(p){if(!saldoBotKu)return alert(t("connectFirst"));
+$("sellAmount").value=Math.floor(saldoBotKu*p/100);hitungJual()}
 async function ensurePolygon(){if(!rawProvider?.request)return;
 try{await rawProvider.request({method:"wallet_switchEthereumChain",params:[{chainId:"0x89"}]})}
 catch(e){if(e.code==4902)await rawProvider.request({method:"wallet_addEthereumChain",
-params:[{chainId:"0x89",chainName:"Polygon Mainnet",
-nativeCurrency:{name:"POL",symbol:"POL",decimals:18},
+params:[{chainId:"0x89",chainName:"Polygon Mainnet",nativeCurrency:{name:"POL",symbol:"POL",decimals:18},
 rpcUrls:["https://polygon-rpc.com"],blockExplorerUrls:["https://polygonscan.com"]}]})}}
 async function connect(){const btn=$("connectBtn");try{
-btn.disabled=true;btn.textContent=t("connecting");
-rawProvider=window.ethereum||null;
+btn.disabled=true;btn.textContent=t("connecting");rawProvider=window.ethereum||null;
 if(!rawProvider){if(!window.connectThirdweb)throw new Error(t("notReady"));
 rawProvider=await window.connectThirdweb()}
-await new ethers.BrowserProvider(rawProvider).send("eth_requestAccounts",[]);
-await ensurePolygon();
-signer=await new ethers.BrowserProvider(rawProvider).getSigner();
-account=await signer.getAddress();
-btn.textContent="✅ "+account.slice(0,6)+"..."+account.slice(-4);
-await refresh();return true;
-}catch(e){btn.textContent="Connect Wallet";
-const m=e.shortMessage||e.message||"";
-if(!m.includes("rejected")&&!m.includes("denied"))alert(t("failConnect")+m);
-return false}finally{btn.disabled=false}}
-
-async function refresh(){if(!signer)return;
-const tk=new ethers.Contract(TOKEN,abi,signer);
+await new ethers.BrowserProvider(rawProvider).send("eth_requestAccounts",[]);await ensurePolygon();
+signer=await new ethers.BrowserProvider(rawProvider).getSigner();account=await signer.getAddress();
+btn.textContent="✅ "+account.slice(0,6)+"..."+account.slice(-4);await refresh();return true;
+}catch(e){btn.textContent="Connect Wallet";const m=e.shortMessage||e.message||"";
+if(!m.includes("rejected")&&!m.includes("denied"))alert(t("failConnect")+m);return false}finally{btn.disabled=false}}
+async function refresh(){if(!signer)return;const tk=new ethers.Contract(TOKEN,abi,signer);
 saldoBotKu=parseFloat(ethers.formatEther(await tk.balanceOf(account)));
 $("saldoBot").textContent=fmt(saldoBotKu);
 saldoPolKu=parseFloat(ethers.formatEther(await signer.provider.getBalance(account)));
 $("saldoPol").textContent=saldoPolKu.toFixed(4)}
-
 async function buy(){const btn=$("buy"),st=$("status");try{
 const j=$("amount").value;if(!j||j<=0)return alert(t("fillPol"));
-if(!signer&&!await connect())return;await ensurePolygon();
-btn.disabled=true;st.textContent=t("confirm");
-const tx=await new ethers.Contract(SALE,["function buy() payable"],signer)
-.buy({value:ethers.parseEther(j)});
-st.textContent=t("sent");await tx.wait();
-st.textContent=t("buyOk");await refresh();load();
+if(!signer&&!await connect())return;await ensurePolygon();btn.disabled=true;st.textContent=t("confirm");
+const tx=await new ethers.Contract(SALE,["function buy() payable"],signer).buy({value:ethers.parseEther(j)});
+st.textContent=t("sent");await tx.wait();st.textContent=t("buyOk");await refresh();load();
 }catch(e){st.textContent=t("failed")+(e.shortMessage||e.message)}finally{btn.disabled=false}}
-
 async function jual(){const btn=$("sell"),st=$("status");try{
 const j=$("sellAmount").value;if(!j||j<=0)return alert(t("fillBot"));
-if(!signer&&!await connect())return;await ensurePolygon();
-btn.disabled=true;const amt=ethers.parseUnits(j,18),
-tk=new ethers.Contract(TOKEN,abi,signer);
+if(!signer&&!await connect())return;await ensurePolygon();btn.disabled=true;
+const amt=ethers.parseUnits(j,18),tk=new ethers.Contract(TOKEN,abi,signer);
 if(await tk.balanceOf(account)<amt){st.textContent=t("insufficient");return}
-if(await tk.allowance(account,SWAP)<amt){
-st.textContent=t("approve");await(await tk.approve(SWAP,amt)).wait()}
+if(await tk.allowance(account,SWAP)<amt){st.textContent=t("approve");await(await tk.approve(SWAP,amt)).wait()}
 st.textContent=t("sellStep");
 const tx=await new ethers.Contract(SWAP,["function sell(uint256)"],signer).sell(amt);
-st.textContent=t("sent");await tx.wait();
-st.textContent=t("sellOk");await refresh();load();
+st.textContent=t("sent");await tx.wait();st.textContent=t("sellOk");await refresh();load();
 }catch(e){st.textContent=t("failed")+(e.shortMessage||e.message)}finally{btn.disabled=false}}
-
-$("langSelect").value=curLang;setLang(curLang);
-mulaiChartBot4x();
+$("langSelect").value=curLang;setLang(curLang);mulaiChartBot4x();
 </script>
 <script type="module">
 import{createThirdwebClient}from"https://esm.sh/thirdweb@5";
