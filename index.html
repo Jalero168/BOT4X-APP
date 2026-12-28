@@ -21,8 +21,8 @@ button:disabled{opacity:.5}
 .aktif{background:linear-gradient(90deg,#b8860b,#ffd700,#b8860b);color:#000;border:0}
 .harga{font-size:22px;font-weight:bold;color:#ffd700;white-space:nowrap}
 .merah{color:#ff8a80}.hijau{color:#7ee787}
-#chart,#chartBot4x{flex:1;min-height:85px;border-radius:12px;overflow:hidden}
-  #chart,#chartBot4x{flex:1 1 0;min-height:0;position:relative}#chart iframe{position:absolute;inset:0;width:100%!important;height:100%!important}
+#chart,#chartBot4x{flex:1 1 0;min-height:0;position:relative;border-radius:12px;overflow:hidden}
+#chart iframe{position:absolute;inset:0;width:100%!important;height:100%!important}
 .stat{display:flex;justify-content:space-between;text-align:center;font-size:12px;margin-top:6px}
 .stat small{color:#d8c690}.stat b{display:block;color:#ffd700;font-size:13px}
 .wallet{display:flex;align-items:center;gap:8px;flex:none;padding:8px 12px}
@@ -133,7 +133,7 @@ $("chartBot4x").style.display=botAktif?"block":"none";
 clearInterval(botTimer);if(botAktif)return mulaiChartBot4x();
 $("chart").innerHTML="";
 new TradingView.widget({container_id:"chart",symbol:s,interval:"15",theme:"dark",style:"1",
-locale:curLang==="zh"?"zh_CN":curLang,autosize:true,allow_symbol_change:true})}
+locale:curLang==="zh"?"zh_CN":curLang,autosize:true,allow_symbol_change:false,hide_top_toolbar:true,hide_legend:true,hide_side_toolbar:true})}
 function gantiTf(x,b){botTf=x;document.querySelectorAll(".tfBtn").forEach(y=>y.classList.remove("aktif"));
 b.classList.add("aktif");if(botAktif){clearInterval(botTimer);mulaiChartBot4x()}}
 async function mulaiChartBot4x(){const el=$("chartBot4x");
