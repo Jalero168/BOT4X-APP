@@ -96,8 +96,8 @@ function t(k){return LANG[curLang][k]||LANG.en[k]}
 function setLang(l){curLang=l;localStorage.setItem("bot4x_app_lang",l);document.documentElement.lang=l;
 document.querySelectorAll("[data-k]").forEach(e=>e.textContent=t(e.dataset.k));
 $("amount").placeholder=t("amountPol");$("sellAmount").placeholder=t("amountBot");estimate();hitungJual()}
-const TOKEN="0xaF9E708379327fEaA065F62453913e14413b185F",SALE="0x0ba37097804CE3dbB479b8f946211d9B3250cFE8",
-SWAP="0x89FDBdaB11864C966fDEb80AF5B493Aa55EeE919",RATE=10000;
+const TOKEN="0xaF9E708379327fEaA065F62453913e14413b185F",SALE="0xBB2328D5CbA78Bee6217D3e86F8BB55525235240",
+SWAP="0xBB2328D5CbA78Bee6217D3e86F8BB55525235240",RATE=10000;
 const abi=["function balanceOf(address) view returns(uint256)","function approve(address,uint256) returns(bool)","function allowance(address,address) view returns(uint256)"];
 const fmt=n=>Number(n).toLocaleString("en-US");
 let signer,account,saldoPolKu=0,saldoBotKu=0,rawProvider;
