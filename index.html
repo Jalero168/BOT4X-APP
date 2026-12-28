@@ -1,1 +1,54 @@
+<!DOCTYPE html><html lang="id"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BOT4X Token</title><style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial}
+body{background:#000;color:#fff;max-width:480px;margin:auto;padding:14px}
+.top{display:flex;align-items:center;gap:10px}
+.top img{width:52px;height:52px;border-radius:50%;object-fit:contain;background:#111}
+.top h1{font-size:24px;letter-spacing:1px}.top small{color:#f5c542;letter-spacing:4px}
+.ikon{margin-left:auto;font-size:22px;display:flex;gap:16px}
+.box{border:1px solid #333;border-radius:18px;padding:14px;margin-top:14px;background:#0a0a0a}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+button{border:1px solid #444;background:#161616;color:#fff;border-radius:20px;padding:7px 14px;font-weight:bold}
+.aktif{background:#f5c542;color:#000;border-color:#f5c542}
+.harga{font-size:30px;font-weight:bold;margin:8px 0}
+.merah{color:#ff3b30}.hijau{color:#00e676}.kuning{color:#f5c542}
+canvas{width:100%;height:220px}
+.stat{display:flex;justify-content:space-between;text-align:center;margin-top:10px}
+.stat small{color:#999}.stat b{display:block;margin-top:4px}
+input{width:100%;background:#161616;border:1px solid #333;border-radius:12px;color:#fff;padding:14px;font-size:18px;margin:10px 0}
+.persen{display:flex;gap:8px}.persen button{flex:1;border-radius:10px}
+.buysell{display:flex;gap:12px;margin-top:16px}
+.buysell button{flex:1;padding:20px;font-size:24px;border-radius:16px;border:0}
+#buy{background:#00c853}#sell{background:#e53935}
+</style></head><body>
+<div class="top"><img src="https://jalero168.github.io/BOT4X/logo.png">
+<div><h1>BOTAX TOKEN</h1><small>BOT4X</small></div>
+<div class="ikon"><span>☰</span><span>🔔</span><span>👤</span></div></div>
 
+<div class="box"><div class="row"><b>Chart Live Crypto</b></div>
+<div class="row" style="margin-top:10px">
+<button>BTC</button><button>POLYGON</button><button class="aktif">BOT4X</button>
+<button>1m</button><button>15m</button><button>30m</button><button>1h</button></div>
+<p style="margin-top:14px">BOT4X / Rupiah</p>
+<div class="harga">Rp0,103484 <span class="merah" style="font-size:16px">-0.000463 (-0.45%)</span></div>
+<canvas id="c" width="440" height="220"></canvas>
+<div class="stat"><div><small>Vol 24h</small><b>Rp1,2M</b></div>
+<div><small>Market Cap</small><b>Rp10,3Jt</b></div>
+<div><small>Supply</small><b>100jt</b></div></div></div>
+
+<div class="box"><div class="row"><b>Saldo Anda</b>
+<button class="aktif" style="margin-left:auto">Isi Saldo</button></div>
+<div class="harga">Rp0 <span style="font-size:16px;color:#999">0 BOT4X</span></div>
+<label>Jumlah (Rp)</label><input placeholder="0">
+<div class="persen"><button>25%</button><button>50%</button><button>75%</button><button>100%</button></div>
+<div class="buysell"><button id="buy">BUY</button><button id="sell">SELL</button></div></div>
+
+<script>
+let x=document.getElementById('c').getContext('2d'),p=110;
+for(let i=0;i<28;i++){let o=p,c=p+(Math.random()-.52)*36,
+h=Math.max(o,c)+Math.random()*14,l=Math.min(o,c)-Math.random()*14;
+x.strokeStyle=x.fillStyle=c>o?'#00e676':'#ff3b30';
+x.beginPath();x.moveTo(i*16+8,220-h);x.lineTo(i*16+8,220-l);x.stroke();
+x.fillRect(i*16+2,220-Math.max(o,c),12,Math.max(4,Math.abs(c-o)));p=c}
+</script></body></html>
